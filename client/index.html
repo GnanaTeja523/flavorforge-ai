@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FlavorForge AI</title>
+<style>
+body{
+font-family:Arial;
+text-align:center;
+padding:40px;
+background:#f4f4f4;
+}
+input{
+padding:10px;
+width:250px;
+}
+button{
+padding:10px 20px;
+background:#16a34a;
+color:white;
+border:none;
+cursor:pointer;
+}
+#result{
+margin-top:20px;
+background:white;
+padding:20px;
+border-radius:8px;
+display:inline-block;
+}
+</style>
+</head>
+<body>
+
+<h1>FlavorForge AI Recipe Generator</h1>
+
+<input id="ingredients" placeholder="Enter ingredients">
+<button onclick="generateRecipe()">Generate</button>
+
+<div id="result"></div>
+
+<script>
+async function generateRecipe(){
+
+const ingredients = document.getElementById("ingredients").value
+
+const response = await fetch("http://localhost:5000/generate",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({ingredients})
+})
+
+const data = await response.json()
+
+document.getElementById("result").innerText = data.recipe
+}
+</script>
+
+</body>
+</html>
